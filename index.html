@@ -4,584 +4,192 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unidos Sin Acoso</title>
+
+<!-- PWA META TAGS -->
+<meta name="description" content="App para prevenir el bullying, apoyar a quienes lo sufren y construir escuelas más empáticas.">
+<meta name="theme-color" content="#1A3A6B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Unidos Sin Acoso">
+
+<!-- MANIFEST INLINE -->
+<script>
+const manifestData = {
+  name: "Unidos Sin Acoso",
+  short_name: "Sin Acoso",
+  description: "App para prevenir el bullying",
+  start_url: "./",
+  display: "standalone",
+  background_color: "#1A3A6B",
+  theme_color: "#1A3A6B",
+  icons: [
+    { src: "https://api.dicebear.com/7.x/initials/svg?seed=USA&backgroundColor=1A3A6B", sizes: "192x192", type: "image/svg+xml" },
+    { src: "https://api.dicebear.com/7.x/initials/svg?seed=USA&backgroundColor=1A3A6B", sizes: "512x512", type: "image/svg+xml" }
+  ]
+};
+const blob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
+const manifestURL = URL.createObjectURL(blob);
+document.write(`<link rel="manifest" href="${manifestURL}">`);
+</script>
+
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --azul: #1A3A6B;
-    --celeste: #3B82C4;
-    --amarillo: #FFD600;
-    --verde: #22C55E;
-    --rojo: #EF4444;
-    --lila: #A78BFA;
-    --rosa: #F472B6;
-    --naranja: #FB923C;
-    --blanco: #FFFFFF;
-    --gris-fondo: #F0F4FF;
-    --gris-claro: #E8EEFF;
+    --azul: #1A3A6B; --celeste: #3B82C4; --amarillo: #FFD600;
+    --verde: #22C55E; --rojo: #EF4444; --lila: #A78BFA;
+    --rosa: #F472B6; --naranja: #FB923C;
+    --gris-fondo: #F0F4FF; --gris-claro: #E8EEFF;
     --sombra: 0 4px 24px rgba(26,58,107,0.13);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Nunito', sans-serif;
-    background: var(--gris-fondo);
-    color: var(--azul);
-    min-height: 100vh;
-  }
+  body { font-family: 'Nunito', sans-serif; background: var(--gris-fondo); color: var(--azul); min-height: 100vh; }
 
-  /* ===== HEADER ===== */
-  header {
-    background: linear-gradient(135deg, var(--azul) 0%, var(--celeste) 100%);
-    color: white;
-    padding: 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 4px 20px rgba(26,58,107,0.3);
-  }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 24px;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .logo-icon {
-    width: 44px; height: 44px;
-    background: var(--amarillo);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px;
-    box-shadow: 0 2px 10px rgba(255,214,0,0.4);
-    flex-shrink: 0;
-  }
-  .logo-text {
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.35rem;
-    font-weight: 800;
-    line-height: 1.1;
-    color: white;
-  }
+  header { background: linear-gradient(135deg, var(--azul) 0%, var(--celeste) 100%); position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px rgba(26,58,107,0.3); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; max-width: 900px; margin: 0 auto; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 44px; height: 44px; background: var(--amarillo); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 2px 10px rgba(255,214,0,0.4); flex-shrink: 0; }
+  .logo-text { font-family: 'Baloo 2', cursive; font-size: 1.35rem; font-weight: 800; line-height: 1.1; color: white; }
   .logo-text span { color: var(--amarillo); }
-  .menu-btn {
-    background: rgba(255,255,255,0.18);
-    border: none;
-    color: white;
-    font-size: 24px;
-    width: 40px; height: 40px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .menu-btn:hover { background: rgba(255,255,255,0.3); }
 
-  /* ===== NAVIGATION ===== */
-  nav {
-    background: rgba(255,255,255,0.07);
-    border-top: 1px solid rgba(255,255,255,0.13);
-    display: flex;
-    gap: 2px;
-    padding: 0 16px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
+  nav { background: rgba(255,255,255,0.07); border-top: 1px solid rgba(255,255,255,0.13); display: flex; gap: 2px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
   nav::-webkit-scrollbar { display: none; }
-  nav button {
-    background: none;
-    border: none;
-    color: rgba(255,255,255,0.75);
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 700;
-    padding: 9px 14px;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-    white-space: nowrap;
-    transition: color 0.2s, border-color 0.2s;
-    display: flex; align-items: center; gap: 5px;
-  }
-  nav button.active, nav button:hover {
-    color: var(--amarillo);
-    border-bottom-color: var(--amarillo);
-  }
+  nav button { background: none; border: none; color: rgba(255,255,255,0.75); font-family: 'Nunito', sans-serif; font-size: 0.82rem; font-weight: 700; padding: 9px 14px; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: color 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 5px; }
+  nav button.active, nav button:hover { color: var(--amarillo); border-bottom-color: var(--amarillo); }
 
-  /* ===== PAGES ===== */
   .page { display: none; padding: 20px 16px 32px; max-width: 900px; margin: 0 auto; animation: fadeIn 0.3s ease; }
   .page.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-  /* ===== HERO ===== */
-  .hero {
-    background: linear-gradient(135deg, var(--azul) 0%, #2563EB 100%);
-    border-radius: 24px;
-    padding: 36px 28px;
-    color: white;
-    text-align: center;
-    margin-bottom: 28px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -40px; right: -40px;
-    width: 180px; height: 180px;
-    background: rgba(255,214,0,0.12);
-    border-radius: 50%;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    bottom: -30px; left: -30px;
-    width: 130px; height: 130px;
-    background: rgba(255,255,255,0.07);
-    border-radius: 50%;
-  }
+  .hero { background: linear-gradient(135deg, var(--azul) 0%, #2563EB 100%); border-radius: 24px; padding: 36px 28px; color: white; text-align: center; margin-bottom: 28px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; background: rgba(255,214,0,0.12); border-radius: 50%; }
+  .hero::after { content: ''; position: absolute; bottom: -30px; left: -30px; width: 130px; height: 130px; background: rgba(255,255,255,0.07); border-radius: 50%; }
   .hero-emoji { font-size: 56px; margin-bottom: 12px; display: block; }
-  .hero h1 {
-    font-family: 'Baloo 2', cursive;
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--amarillo);
-    margin-bottom: 8px;
-  }
+  .hero h1 { font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800; color: var(--amarillo); margin-bottom: 8px; }
   .hero p { font-size: 1rem; opacity: 0.9; line-height: 1.6; max-width: 480px; margin: 0 auto; }
-  .hero-badges {
-    display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 18px;
-  }
-  .badge {
-    background: rgba(255,255,255,0.18);
-    border-radius: 20px;
-    padding: 5px 14px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    backdrop-filter: blur(4px);
-  }
+  .hero-badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .badge { background: rgba(255,255,255,0.18); border-radius: 20px; padding: 5px 14px; font-size: 0.8rem; font-weight: 700; backdrop-filter: blur(4px); }
 
-  /* ===== CARDS GRID ===== */
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-  .card {
-    background: white;
-    border-radius: 20px;
-    padding: 24px 20px;
-    box-shadow: var(--sombra);
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-    border: 2.5px solid transparent;
-  }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .card { background: white; border-radius: 20px; padding: 24px 20px; box-shadow: var(--sombra); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; border: 2.5px solid transparent; }
   .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,58,107,0.18); }
-  .card-icon {
-    width: 52px; height: 52px;
-    border-radius: 16px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 26px;
-    margin-bottom: 14px;
-  }
+  .card-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 14px; }
   .card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
   .card p { font-size: 0.85rem; color: #666; line-height: 1.5; }
-  .card.azul { border-color: var(--celeste); }
-  .card.azul .card-icon { background: #EFF6FF; }
-  .card.verde { border-color: var(--verde); }
-  .card.verde .card-icon { background: #F0FDF4; }
-  .card.lila { border-color: var(--lila); }
-  .card.lila .card-icon { background: #F5F3FF; }
-  .card.naranja { border-color: var(--naranja); }
-  .card.naranja .card-icon { background: #FFF7ED; }
-  .card.rosa { border-color: var(--rosa); }
-  .card.rosa .card-icon { background: #FDF2F8; }
+  .card.azul { border-color: var(--celeste); } .card.azul .card-icon { background: #EFF6FF; }
+  .card.verde { border-color: var(--verde); } .card.verde .card-icon { background: #F0FDF4; }
+  .card.lila { border-color: var(--lila); } .card.lila .card-icon { background: #F5F3FF; }
+  .card.naranja { border-color: var(--naranja); } .card.naranja .card-icon { background: #FFF7ED; }
+  .card.rosa { border-color: var(--rosa); } .card.rosa .card-icon { background: #FDF2F8; }
 
-  /* ===== SECTION TITLE ===== */
-  .section-title {
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.4rem;
-    font-weight: 800;
-    margin-bottom: 16px;
-    display: flex; align-items: center; gap: 8px;
-  }
+  .section-title { font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
 
-  /* ===== INFO SECTION ===== */
   .info-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-  .info-tab {
-    background: white;
-    border: 2px solid var(--gris-claro);
-    border-radius: 12px;
-    padding: 7px 16px;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    color: var(--azul);
-  }
+  .info-tab { background: white; border: 2px solid var(--gris-claro); border-radius: 12px; padding: 7px 16px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; color: var(--azul); }
   .info-tab.active, .info-tab:hover { background: var(--azul); color: white; border-color: var(--azul); }
   .info-content { display: none; }
   .info-content.active { display: block; }
-  .info-card {
-    background: white;
-    border-radius: 18px;
-    padding: 22px;
-    box-shadow: var(--sombra);
-    margin-bottom: 14px;
-  }
+  .info-card { background: white; border-radius: 18px; padding: 22px; box-shadow: var(--sombra); margin-bottom: 14px; }
   .info-card h4 { font-size: 1rem; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
   .info-card p { font-size: 0.9rem; color: #555; line-height: 1.6; }
   .info-card ul { padding-left: 18px; margin-top: 8px; }
   .info-card ul li { font-size: 0.88rem; color: #555; margin-bottom: 5px; line-height: 1.5; }
-  .video-placeholder {
-    background: linear-gradient(135deg, var(--azul), var(--celeste));
-    border-radius: 16px;
-    padding: 32px 20px;
-    text-align: center;
-    color: white;
-    margin-bottom: 14px;
-    cursor: pointer;
-    transition: opacity 0.2s;
-  }
+  .video-placeholder { background: linear-gradient(135deg, var(--azul), var(--celeste)); border-radius: 16px; padding: 32px 20px; text-align: center; color: white; margin-bottom: 14px; cursor: pointer; transition: opacity 0.2s; }
   .video-placeholder:hover { opacity: 0.9; }
-  .video-placeholder .play-btn {
-    width: 60px; height: 60px;
-    background: rgba(255,255,255,0.25);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 28px;
-    margin: 0 auto 12px;
-    border: 3px solid white;
-  }
-  .video-placeholder p { font-size: 0.9rem; opacity: 0.9; }
+  .video-placeholder .play-btn { width: 60px; height: 60px; background: rgba(255,255,255,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 12px; border: 3px solid white; }
 
-  /* ===== DENUNCIA ===== */
-  .alert-banner {
-    background: linear-gradient(135deg, #FEF3C7, #FDE68A);
-    border: 2px solid var(--amarillo);
-    border-radius: 16px;
-    padding: 16px 18px;
-    display: flex; align-items: flex-start; gap: 12px;
-    margin-bottom: 20px;
-  }
+  .alert-banner { background: linear-gradient(135deg, #FEF3C7, #FDE68A); border: 2px solid var(--amarillo); border-radius: 16px; padding: 16px 18px; display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
   .alert-banner .icon { font-size: 24px; flex-shrink: 0; }
   .alert-banner p { font-size: 0.88rem; color: #92400E; font-weight: 600; line-height: 1.5; }
   .form-group { margin-bottom: 16px; }
   .form-group label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; color: var(--azul); }
-  .form-group input, .form-group select, .form-group textarea {
-    width: 100%;
-    border: 2.5px solid var(--gris-claro);
-    border-radius: 12px;
-    padding: 11px 14px;
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.92rem;
-    color: var(--azul);
-    background: white;
-    transition: border-color 0.2s;
-    outline: none;
-  }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; border: 2.5px solid var(--gris-claro); border-radius: 12px; padding: 11px 14px; font-family: 'Nunito', sans-serif; font-size: 0.92rem; color: var(--azul); background: white; transition: border-color 0.2s; outline: none; }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--celeste); }
   .form-group textarea { min-height: 110px; resize: vertical; }
-  .toggle-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-  .toggle-label { font-size: 0.88rem; font-weight: 700; color: var(--azul); }
-  .toggle {
-    position: relative;
-    width: 48px; height: 26px;
-    background: var(--gris-claro);
-    border-radius: 13px;
-    cursor: pointer;
-    transition: background 0.3s;
-    flex-shrink: 0;
-    border: none;
-  }
-  .toggle::after {
-    content: '';
-    position: absolute;
-    top: 3px; left: 3px;
-    width: 20px; height: 20px;
-    background: white;
-    border-radius: 50%;
-    transition: transform 0.3s;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-  }
-  .toggle.on { background: var(--verde); }
-  .toggle.on::after { transform: translateX(22px); }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 13px 28px;
-    border: none;
-    border-radius: 14px;
-    font-family: 'Nunito', sans-serif;
-    font-size: 1rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
-    width: 100%;
-    margin-top: 4px;
-  }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 28px; border: none; border-radius: 14px; font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800; cursor: pointer; transition: transform 0.15s; width: 100%; margin-top: 4px; }
   .btn:active { transform: scale(0.97); }
-  .btn-primary { background: linear-gradient(135deg, var(--azul), var(--celeste)); color: white; box-shadow: 0 4px 16px rgba(26,58,107,0.3); }
-  .btn-success { background: linear-gradient(135deg, #16A34A, var(--verde)); color: white; box-shadow: 0 4px 16px rgba(34,197,94,0.3); }
-  .btn-warning { background: linear-gradient(135deg, #D97706, var(--naranja)); color: white; }
+  .btn-primary { background: linear-gradient(135deg, var(--azul), var(--celeste)); color: white; }
+  .btn-success { background: linear-gradient(135deg, #16A34A, var(--verde)); color: white; }
   .btn-danger { background: linear-gradient(135deg, #DC2626, var(--rojo)); color: white; }
   .btn-lila { background: linear-gradient(135deg, #7C3AED, var(--lila)); color: white; }
 
-  /* ===== PROFESIONALES ===== */
-  .prof-card {
-    background: white;
-    border-radius: 20px;
-    padding: 20px;
-    box-shadow: var(--sombra);
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 14px;
-    border: 2.5px solid var(--gris-claro);
-    transition: border-color 0.2s, transform 0.2s;
-    cursor: pointer;
-  }
+  .prof-card { background: white; border-radius: 20px; padding: 20px; box-shadow: var(--sombra); display: flex; align-items: center; gap: 16px; margin-bottom: 14px; border: 2.5px solid var(--gris-claro); transition: border-color 0.2s, transform 0.2s; cursor: pointer; }
   .prof-card:hover { border-color: var(--celeste); transform: translateX(4px); }
-  .prof-avatar {
-    width: 60px; height: 60px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 28px;
-    flex-shrink: 0;
-  }
+  .prof-avatar { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
   .prof-info { flex: 1; }
   .prof-info h4 { font-size: 1rem; font-weight: 800; margin-bottom: 3px; }
   .prof-info .especialidad { font-size: 0.8rem; color: var(--celeste); font-weight: 700; margin-bottom: 3px; }
   .prof-info .disponible { font-size: 0.78rem; color: var(--verde); font-weight: 700; }
   .prof-info .no-disponible { font-size: 0.78rem; color: #999; font-weight: 700; }
-  .contact-btn {
-    background: var(--celeste);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 8px 14px;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    font-size: 0.82rem;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-  .urgente-box {
-    background: linear-gradient(135deg, #FEE2E2, #FECACA);
-    border: 2px solid var(--rojo);
-    border-radius: 16px;
-    padding: 18px 20px;
-    margin-bottom: 20px;
-    text-align: center;
-  }
+  .contact-btn { background: var(--celeste); color: white; border: none; border-radius: 10px; padding: 8px 14px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.82rem; cursor: pointer; flex-shrink: 0; }
+  .urgente-box { background: linear-gradient(135deg, #FEE2E2, #FECACA); border: 2px solid var(--rojo); border-radius: 16px; padding: 18px 20px; margin-bottom: 20px; text-align: center; }
   .urgente-box h3 { color: #991B1B; font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
   .urgente-box p { color: #7F1D1D; font-size: 0.85rem; margin-bottom: 12px; }
-  .phone-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: var(--rojo);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 10px 20px;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 0.9rem;
-    cursor: pointer;
-    text-decoration: none;
-  }
+  .phone-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--rojo); color: white; border: none; border-radius: 12px; padding: 10px 20px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9rem; cursor: pointer; text-decoration: none; }
 
-  /* ===== GRUPOS / FORO ===== */
-  .grupo-card {
-    background: white;
-    border-radius: 18px;
-    padding: 18px 20px;
-    box-shadow: var(--sombra);
-    margin-bottom: 14px;
-    border-left: 5px solid var(--celeste);
-    cursor: pointer;
-    transition: transform 0.2s;
-  }
+  .grupo-card { background: white; border-radius: 18px; padding: 18px 20px; box-shadow: var(--sombra); margin-bottom: 14px; border-left: 5px solid var(--celeste); cursor: pointer; transition: transform 0.2s; }
   .grupo-card:hover { transform: translateX(4px); }
   .grupo-card .grupo-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .grupo-card h4 { font-size: 0.98rem; font-weight: 800; }
   .grupo-card .miembros { font-size: 0.78rem; color: #888; font-weight: 600; }
   .grupo-card p { font-size: 0.85rem; color: #666; line-height: 1.5; margin-bottom: 10px; }
   .grupo-card .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tag {
-    background: var(--gris-claro);
-    border-radius: 8px;
-    padding: 3px 10px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--azul);
-  }
-  .mensaje-card {
-    background: white;
-    border-radius: 16px;
-    padding: 16px 18px;
-    box-shadow: var(--sombra);
-    margin-bottom: 12px;
-    border: 2px solid var(--gris-claro);
-  }
+  .tag { background: var(--gris-claro); border-radius: 8px; padding: 3px 10px; font-size: 0.75rem; font-weight: 700; color: var(--azul); }
+  .mensaje-card { background: white; border-radius: 16px; padding: 16px 18px; box-shadow: var(--sombra); margin-bottom: 12px; border: 2px solid var(--gris-claro); }
   .mensaje-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-  .mensaje-avatar {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
+  .mensaje-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
   .mensaje-autor { font-size: 0.85rem; font-weight: 800; }
   .mensaje-fecha { font-size: 0.75rem; color: #aaa; }
   .mensaje-texto { font-size: 0.88rem; color: #444; line-height: 1.6; }
   .reacciones { display: flex; gap: 8px; margin-top: 10px; }
-  .react-btn {
-    background: var(--gris-claro);
-    border: none;
-    border-radius: 8px;
-    padding: 4px 10px;
-    font-size: 0.78rem;
-    cursor: pointer;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    color: var(--azul);
-    transition: background 0.2s;
-  }
+  .react-btn { background: var(--gris-claro); border: none; border-radius: 8px; padding: 4px 10px; font-size: 0.78rem; cursor: pointer; font-family: 'Nunito', sans-serif; font-weight: 700; color: var(--azul); transition: background 0.2s; }
   .react-btn:hover { background: #DBEAFE; color: var(--celeste); }
-
-  /* ===== JUEGOS ===== */
-  .juego-card {
-    background: white;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: var(--sombra);
-    margin-bottom: 16px;
-    cursor: pointer;
-    transition: transform 0.2s;
-  }
+    .juego-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--sombra); margin-bottom: 16px; cursor: pointer; transition: transform 0.2s; }
   .juego-card:hover { transform: translateY(-4px); }
-  .juego-header {
-    padding: 22px 20px 16px;
-    color: white;
-    text-align: center;
-  }
+  .juego-header { padding: 22px 20px 16px; color: white; text-align: center; }
   .juego-header .juego-emoji { font-size: 44px; margin-bottom: 8px; }
   .juego-header h3 { font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
   .juego-header p { font-size: 0.82rem; opacity: 0.9; }
   .juego-body { padding: 16px 20px; }
   .juego-info { display: flex; gap: 12px; margin-bottom: 12px; }
-  .juego-stat { font-size: 0.78rem; color: #888; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+  .juego-stat { font-size: 0.78rem; color: #888; font-weight: 700; }
 
-  /* ===== MINI JUEGO - EMPATÍA ===== */
-  .game-container {
-    background: white;
-    border-radius: 20px;
-    padding: 24px 20px;
-    box-shadow: var(--sombra);
-    text-align: center;
-    margin-bottom: 16px;
-  }
+  .game-container { background: white; border-radius: 20px; padding: 24px 20px; box-shadow: var(--sombra); text-align: center; margin-bottom: 16px; }
   .game-progress { display: flex; gap: 6px; justify-content: center; margin-bottom: 20px; }
-  .progress-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: var(--gris-claro);
-    transition: background 0.3s;
-  }
+  .progress-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gris-claro); transition: background 0.3s; }
   .progress-dot.done { background: var(--verde); }
   .progress-dot.current { background: var(--amarillo); }
-  .game-scenario {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--azul);
-    line-height: 1.6;
-    margin-bottom: 20px;
-    background: var(--gris-fondo);
-    border-radius: 14px;
-    padding: 18px;
-  }
+  .game-scenario { font-size: 1rem; font-weight: 700; color: var(--azul); line-height: 1.6; margin-bottom: 20px; background: var(--gris-fondo); border-radius: 14px; padding: 18px; }
   .game-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-  .game-opt {
-    background: var(--gris-claro);
-    border: 2.5px solid transparent;
-    border-radius: 12px;
-    padding: 12px 10px;
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: var(--azul);
-    cursor: pointer;
-    transition: all 0.2s;
-    text-align: left;
-  }
+  .game-opt { background: var(--gris-claro); border: 2.5px solid transparent; border-radius: 12px; padding: 12px 10px; font-family: 'Nunito', sans-serif; font-size: 0.84rem; font-weight: 700; color: var(--azul); cursor: pointer; transition: all 0.2s; text-align: left; }
   .game-opt:hover { border-color: var(--celeste); background: #EFF6FF; }
   .game-opt.correct { background: #F0FDF4; border-color: var(--verde); color: #166534; }
   .game-opt.wrong { background: #FEF2F2; border-color: var(--rojo); color: #991B1B; }
-  .game-feedback {
-    padding: 14px;
-    border-radius: 12px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    display: none;
-    margin-bottom: 12px;
-  }
+  .game-feedback { padding: 14px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; display: none; margin-bottom: 12px; }
   .game-feedback.show { display: block; }
   .game-feedback.good { background: #F0FDF4; color: #166534; }
   .game-feedback.bad { background: #FEF2F2; color: #991B1B; }
-  .score-display {
-    font-family: 'Baloo 2', cursive;
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: var(--azul);
-    margin-bottom: 8px;
-  }
+  .score-display { font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 800; color: var(--azul); margin-bottom: 8px; }
 
-  /* ===== MODAL ===== */
-  .modal-overlay {
-    display: none;
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.5);
-    z-index: 200;
-    align-items: flex-end;
-    justify-content: center;
-  }
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; align-items: flex-end; justify-content: center; }
   .modal-overlay.open { display: flex; }
-  .modal {
-    background: white;
-    border-radius: 24px 24px 0 0;
-    padding: 28px 24px;
-    width: 100%; max-width: 560px;
-    max-height: 90vh;
-    overflow-y: auto;
-    animation: slideUp 0.3s ease;
-  }
+  .modal { background: white; border-radius: 24px 24px 0 0; padding: 28px 24px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; animation: slideUp 0.3s ease; }
   @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
   .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
   .modal-title { font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 800; }
   .modal-close { background: var(--gris-claro); border: none; border-radius: 50%; width: 36px; height: 36px; font-size: 18px; cursor: pointer; }
 
-  /* ===== TOAST ===== */
-  .toast {
-    position: fixed;
-    bottom: 24px; left: 50%; transform: translateX(-50%);
-    background: var(--azul);
-    color: white;
-    padding: 13px 24px;
-    border-radius: 14px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    z-index: 300;
-    display: none;
-    align-items: center; gap: 8px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-    white-space: nowrap;
-  }
+  .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--azul); color: white; padding: 13px 24px; border-radius: 14px; font-weight: 700; font-size: 0.9rem; z-index: 300; display: none; align-items: center; gap: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); white-space: nowrap; }
   .toast.show { display: flex; animation: fadeIn 0.3s ease; }
 
-  /* ===== RESPONSIVE ===== */
+  #installBanner { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 3px solid var(--celeste); padding: 14px 18px; z-index: 400; box-shadow: 0 -4px 20px rgba(0,0,0,0.15); align-items: center; gap: 12px; }
+  #installBanner.show { display: flex; }
+  #installBanner .install-icon { font-size: 30px; flex-shrink: 0; }
+  #installBanner .install-text { flex: 1; }
+  #installBanner .install-text strong { display: block; font-size: 0.92rem; color: var(--azul); }
+  #installBanner .install-text span { font-size: 0.76rem; color: #666; }
+  .install-btn { background: var(--azul); color: white; border: none; border-radius: 10px; padding: 9px 16px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
+  .dismiss-btn { background: var(--gris-claro); color: var(--azul); border: none; border-radius: 10px; padding: 9px 12px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+
   @media (max-width: 500px) {
     .cards-grid { grid-template-columns: 1fr 1fr; }
     .game-options { grid-template-columns: 1fr; }
@@ -590,14 +198,12 @@
 </style>
 </head>
 <body>
-
-<header>
+  <header>
   <div class="header-inner">
     <div class="logo">
       <div class="logo-icon">🤝</div>
       <div class="logo-text">Unidos<br><span>Sin Acoso</span></div>
     </div>
-    <button class="menu-btn" onclick="toggleMenu()">☰</button>
   </div>
   <nav id="mainNav">
     <button class="active" onclick="showPage('inicio', this)">🏠 Inicio</button>
@@ -609,7 +215,7 @@
   </nav>
 </header>
 
-<!-- ======== INICIO ======== -->
+<!-- INICIO -->
 <div class="page active" id="inicio">
   <div class="hero">
     <span class="hero-emoji">🤝</span>
@@ -622,53 +228,21 @@
       <span class="badge">🎓 Educación</span>
     </div>
   </div>
-
   <div class="section-title">🌟 ¿Qué podés hacer aquí?</div>
   <div class="cards-grid">
-    <div class="card azul" onclick="showPage('informacion', document.querySelectorAll('nav button')[1])">
-      <div class="card-icon">📚</div>
-      <h3>Informarme</h3>
-      <p>Videos y guías sobre qué es el bullying y cómo prevenirlo.</p>
-    </div>
-    <div class="card verde" onclick="showPage('denuncia', document.querySelectorAll('nav button')[2])">
-      <div class="card-icon">📢</div>
-      <h3>Denunciar</h3>
-      <p>Reportá un caso de acoso de forma anónima o identificada.</p>
-    </div>
-    <div class="card lila" onclick="showPage('profesionales', document.querySelectorAll('nav button')[3])">
-      <div class="card-icon">👩‍⚕️</div>
-      <h3>Pedir ayuda</h3>
-      <p>Contactá psicólogos y profesionales especializados.</p>
-    </div>
-    <div class="card naranja" onclick="showPage('comunidad', document.querySelectorAll('nav button')[4])">
-      <div class="card-icon">💬</div>
-      <h3>Comunidad</h3>
-      <p>Compartí experiencias y ayudá a concientizar.</p>
-    </div>
-    <div class="card rosa" onclick="showPage('juegos', document.querySelectorAll('nav button')[5])">
-      <div class="card-icon">🎮</div>
-      <h3>Jugar</h3>
-      <p>Juegos que desarrollan la empatía y el respeto.</p>
-    </div>
-    <div class="card azul" onclick="showSOS()">
-      <div class="card-icon">🆘</div>
-      <h3>SOS</h3>
-      <p>¿En peligro ahora? Encontrá ayuda urgente aquí.</p>
-    </div>
+    <div class="card azul" onclick="showPage('informacion', document.querySelectorAll('nav button')[1])"><div class="card-icon">📚</div><h3>Informarme</h3><p>Videos y guías sobre qué es el bullying y cómo prevenirlo.</p></div>
+    <div class="card verde" onclick="showPage('denuncia', document.querySelectorAll('nav button')[2])"><div class="card-icon">📢</div><h3>Denunciar</h3><p>Reportá un caso de acoso de forma anónima o identificada.</p></div>
+    <div class="card lila" onclick="showPage('profesionales', document.querySelectorAll('nav button')[3])"><div class="card-icon">👩‍⚕️</div><h3>Pedir ayuda</h3><p>Contactá psicólogos y profesionales especializados.</p></div>
+    <div class="card naranja" onclick="showPage('comunidad', document.querySelectorAll('nav button')[4])"><div class="card-icon">💬</div><h3>Comunidad</h3><p>Compartí experiencias y ayudá a concientizar.</p></div>
+    <div class="card rosa" onclick="showPage('juegos', document.querySelectorAll('nav button')[5])"><div class="card-icon">🎮</div><h3>Jugar</h3><p>Juegos que desarrollan la empatía y el respeto.</p></div>
+    <div class="card azul" onclick="showPage('profesionales', document.querySelectorAll('nav button')[3])"><div class="card-icon">🆘</div><h3>SOS</h3><p>¿En peligro ahora? Encontrá ayuda urgente aquí.</p></div>
   </div>
-
   <div class="section-title">💡 Sabías que...</div>
-  <div class="info-card">
-    <h4>📊 El bullying en números</h4>
-    <p>1 de cada 3 estudiantes en Latinoamérica ha sufrido alguna forma de acoso escolar. El bullying no es solo físico: también puede ser verbal, psicológico, social o cibernético.</p>
-  </div>
-  <div class="info-card">
-    <h4>❤️ Proyecto: Equipo Doble Impacto</h4>
-    <p>Esta app fue creada por <strong>Ailin Jaramillo</strong> y <strong>Xiomara Ivañez</strong> para la materia <em>Taller de Prácticas Comunitarias</em>, con el objetivo de hacer una diferencia real en la comunidad.</p>
-  </div>
+  <div class="info-card"><h4>📊 El bullying en números</h4><p>1 de cada 3 estudiantes en Latinoamérica ha sufrido alguna forma de acoso escolar. El bullying no es solo físico: también puede ser verbal, psicológico, social o cibernético.</p></div>
+  <div class="info-card"><h4>❤️ Proyecto: Equipo Doble Impacto</h4><p>Esta app fue creada por <strong>Ailin Jaramillo</strong> y <strong>Xiomara Ivañez</strong> para la materia <em>Taller de Prácticas Comunitarias</em>, con el objetivo de hacer una diferencia real en la comunidad.</p></div>
 </div>
 
-<!-- ======== INFORMACIÓN ======== -->
+<!-- INFORMACIÓN -->
 <div class="page" id="informacion">
   <div class="section-title">📚 Información Educativa</div>
   <div class="info-tabs">
@@ -677,268 +251,74 @@
     <button class="info-tab" onclick="switchTab('como-actuar', this)">Cómo actuar</button>
     <button class="info-tab" onclick="switchTab('videos', this)">Videos</button>
   </div>
-
   <div class="info-content active" id="que-es">
-    <div class="info-card">
-      <h4>🤔 ¿Qué es el bullying?</h4>
-      <p>El bullying o acoso escolar es un comportamiento agresivo, repetido e intencional hacia una persona que tiene dificultades para defenderse. No es un conflicto entre iguales: existe un desequilibrio de poder.</p>
-    </div>
-    <div class="info-card">
-      <h4>⚠️ Señales de alerta</h4>
-      <ul>
-        <li>Cambios repentinos de humor o comportamiento</li>
-        <li>Miedo o rechazo a ir a la escuela</li>
-        <li>Llegar a casa con ropa rota o sin objetos</li>
-        <li>Pérdida de amigos o aislamiento social</li>
-        <li>Bajo rendimiento escolar sin razón aparente</li>
-        <li>Pesadillas o problemas para dormir</li>
-      </ul>
-    </div>
-    <div class="info-card">
-      <h4>🔄 El ciclo del acoso</h4>
-      <p>El bullying involucra tres roles: el <strong>agresor</strong> (quien acosa), la <strong>víctima</strong> (quien sufre) y los <strong>espectadores</strong> (quienes observan). Los espectadores tienen un papel crucial: pueden detener o alimentar el acoso.</p>
-    </div>
+    <div class="info-card"><h4>🤔 ¿Qué es el bullying?</h4><p>El bullying o acoso escolar es un comportamiento agresivo, repetido e intencional hacia una persona que tiene dificultades para defenderse. No es un conflicto entre iguales: existe un desequilibrio de poder.</p></div>
+    <div class="info-card"><h4>⚠️ Señales de alerta</h4><ul><li>Cambios repentinos de humor o comportamiento</li><li>Miedo o rechazo a ir a la escuela</li><li>Llegar a casa con ropa rota o sin objetos</li><li>Pérdida de amigos o aislamiento social</li><li>Bajo rendimiento escolar sin razón aparente</li><li>Pesadillas o problemas para dormir</li></ul></div>
+    <div class="info-card"><h4>🔄 El ciclo del acoso</h4><p>El bullying involucra tres roles: el <strong>agresor</strong>, la <strong>víctima</strong> y los <strong>espectadores</strong>. Los espectadores tienen un papel crucial: pueden detener o alimentar el acoso.</p></div>
   </div>
-
   <div class="info-content" id="tipos">
-    <div class="info-card">
-      <h4>👊 Físico</h4>
-      <p>Golpes, empujones, patadas, robar o romper objetos de la víctima.</p>
-    </div>
-    <div class="info-card">
-      <h4>🗣️ Verbal</h4>
-      <p>Insultos, apodos ofensivos, burlas, amenazas o comentarios humillantes.</p>
-    </div>
-    <div class="info-card">
-      <h4>🧠 Psicológico</h4>
-      <p>Manipulación, intimidación, chantaje o humillación constante.</p>
-    </div>
-    <div class="info-card">
-      <h4>👥 Social</h4>
-      <p>Excluir a alguien del grupo, difundir rumores, ignorar deliberadamente.</p>
-    </div>
-    <div class="info-card">
-      <h4>💻 Ciberbullying</h4>
-      <p>Acoso a través de redes sociales, mensajes, fotos o videos humillantes publicados en internet.</p>
-    </div>
+    <div class="info-card"><h4>👊 Físico</h4><p>Golpes, empujones, patadas, robar o romper objetos de la víctima.</p></div>
+    <div class="info-card"><h4>🗣️ Verbal</h4><p>Insultos, apodos ofensivos, burlas, amenazas o comentarios humillantes.</p></div>
+    <div class="info-card"><h4>🧠 Psicológico</h4><p>Manipulación, intimidación, chantaje o humillación constante.</p></div>
+    <div class="info-card"><h4>👥 Social</h4><p>Excluir a alguien del grupo, difundir rumores, ignorar deliberadamente.</p></div>
+    <div class="info-card"><h4>💻 Ciberbullying</h4><p>Acoso a través de redes sociales, mensajes, fotos o videos humillantes publicados en internet.</p></div>
   </div>
-
   <div class="info-content" id="como-actuar">
-    <div class="info-card">
-      <h4>🙋 Si sos víctima...</h4>
-      <ul>
-        <li>No te quedes callado/a: contalo a un adulto de confianza</li>
-        <li>Guarda evidencias (capturas de pantalla, mensajes)</li>
-        <li>Buscá apoyo en amigos, familia o profesionales</li>
-        <li>Recordá: NO es tu culpa</li>
-        <li>Usá esta app para denunciar de forma anónima</li>
-      </ul>
-    </div>
-    <div class="info-card">
-      <h4>👀 Si sos testigo...</h4>
-      <ul>
-        <li>No te rías ni alientes al agresor</li>
-        <li>Apoyá a la víctima con tu presencia</li>
-        <li>Avisá a un docente, preceptor o directivo</li>
-        <li>Realiza una denuncia anónima desde esta app</li>
-        <li>Tu intervención puede marcar la diferencia</li>
-      </ul>
-    </div>
-    <div class="info-card">
-      <h4>👨‍🏫 Si sos docente o familiar...</h4>
-      <ul>
-        <li>Escuchá sin juzgar ni minimizar la situación</li>
-        <li>Actuá de inmediato: no esperes que "se resuelva solo"</li>
-        <li>Comunicalo a las autoridades escolares</li>
-        <li>Brindá apoyo emocional constante</li>
-        <li>Considerá derivar a un profesional de la salud</li>
-      </ul>
-    </div>
-      </div>
-      <div class="info-content" id="videos">
-    <div class="video-placeholder" onclick="openVideo('https://www.youtube.com/results?search_query=bullying+prevencion+escolar')">
-      <div class="play-btn">▶</div>
-      <h4 style="margin-bottom:6px;">¿Qué es el Bullying? - Explicación para jóvenes</h4>
-      <p>Hacé clic para buscar este video en YouTube</p>
-    </div>
-    <div class="video-placeholder" onclick="openVideo('https://www.youtube.com/results?search_query=como+detener+el+acoso+escolar')" style="background: linear-gradient(135deg, #7C3AED, #A78BFA);">
-      <div class="play-btn">▶</div>
-      <h4 style="margin-bottom:6px;">Cómo actuar ante el acoso escolar</h4>
-      <p>Hacé clic para buscar este video en YouTube</p>
-    </div>
-    <div class="video-placeholder" onclick="openVideo('https://www.youtube.com/results?search_query=ciberbullying+que+es+consejos')" style="background: linear-gradient(135deg, #059669, #34D399);">
-      <div class="play-btn">▶</div>
-      <h4 style="margin-bottom:6px;">Ciberbullying: Cómo protegerte en internet</h4>
-      <p>Hacé clic para buscar este video en YouTube</p>
-    </div>
-    <div class="info-card">
-      <h4>📎 ¡Próximamente!</h4>
-      <p>Ailin y Xiomara están preparando videos propios sobre bullying para esta sección. ¡Quedate atento/a!</p>
-    </div>
+    <div class="info-card"><h4>🙋 Si sos víctima...</h4><ul><li>No te quedes callado/a: contalo a un adulto de confianza</li><li>Guarda evidencias (capturas de pantalla, mensajes)</li><li>Buscá apoyo en amigos, familia o profesionales</li><li>Recordá: NO es tu culpa</li><li>Usá esta app para denunciar de forma anónima</li></ul></div>
+    <div class="info-card"><h4>👀 Si sos testigo...</h4><ul><li>No te rías ni alientes al agresor</li><li>Apoyá a la víctima con tu presencia</li><li>Avisá a un docente, preceptor o directivo</li><li>Realiza una denuncia anónima desde esta app</li><li>Tu intervención puede marcar la diferencia</li></ul></div>
+    <div class="info-card"><h4>👨‍🏫 Si sos docente o familiar...</h4><ul><li>Escuchá sin juzgar ni minimizar la situación</li><li>Actuá de inmediato: no esperes que "se resuelva solo"</li><li>Comunicalo a las autoridades escolares</li><li>Brindá apoyo emocional constante</li><li>Considerá derivar a un profesional de la salud</li></ul></div>
+  </div>
+  <div class="info-content" id="videos">
+    <div class="video-placeholder" onclick="window.open('https://www.youtube.com/results?search_query=bullying+prevencion+escolar','_blank')"><div class="play-btn">▶</div><h4 style="margin-bottom:6px;">¿Qué es el Bullying?</h4><p>Tocá para buscar en YouTube</p></div>
+    <div class="video-placeholder" onclick="window.open('https://www.youtube.com/results?search_query=como+detener+el+acoso+escolar','_blank')" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)"><div class="play-btn">▶</div><h4 style="margin-bottom:6px;">Cómo actuar ante el acoso</h4><p>Tocá para buscar en YouTube</p></div>
+    <div class="video-placeholder" onclick="window.open('https://www.youtube.com/results?search_query=ciberbullying+consejos','_blank')" style="background:linear-gradient(135deg,#059669,#34D399)"><div class="play-btn">▶</div><h4 style="margin-bottom:6px;">Ciberbullying: cómo protegerte</h4><p>Tocá para buscar en YouTube</p></div>
+    <div class="info-card"><h4>📎 ¡Próximamente!</h4><p>Ailin y Xiomara están preparando videos propios. ¡Quedate atento/a!</p></div>
   </div>
 </div>
 
-<!-- ======== DENUNCIA ======== -->
+<!-- DENUNCIA -->
 <div class="page" id="denuncia">
   <div class="section-title">📢 Hacer una Denuncia</div>
-  <div class="alert-banner">
-    <div class="icon">🔒</div>
-    <p>Tu denuncia es importante. El formulario es anónimo y toda la información será tratada con total confidencialidad.</p>
-  </div>
-
+  <div class="alert-banner"><div class="icon">🔒</div><p>Tu denuncia es importante. El formulario es anónimo y toda la información será tratada con total confidencialidad.</p></div>
   <div class="info-card" style="text-align:center;padding:32px 24px;">
     <div style="font-size:52px;margin-bottom:12px;">📋</div>
     <h4 style="font-size:1.1rem;margin-bottom:10px;justify-content:center;">Formulario de Denuncia</h4>
     <p style="margin-bottom:24px;">Hacé clic en el botón para abrir el formulario seguro. Podés completarlo de forma anónima desde cualquier dispositivo.</p>
-    <a href="https://forms.gle/isS6kWoPmcH3ctZ39" target="_blank" class="btn btn-danger" style="text-decoration:none;display:inline-flex;width:auto;padding:14px 32px;">
-      📢 Ir al formulario de denuncia
-    </a>
+    <a href="https://forms.gle/isS6kWoPmcH3ctZ39" target="_blank" class="btn btn-danger" style="text-decoration:none;display:inline-flex;width:auto;padding:14px 32px;">📢 Ir al formulario de denuncia</a>
   </div>
 </div>
 
-<!-- ======== PROFESIONALES ======== -->
+<!-- PROFESIONALES -->
 <div class="page" id="profesionales">
   <div class="section-title">👩‍⚕️ Contactá un Profesional</div>
-  <div class="urgente-box">
-    <h3>🆘 ¿Necesitás ayuda urgente?</h3>
-    <p>Si estás en peligro o en crisis, no dudes en llamar ahora mismo.</p>
-    <a href="tel:0800" class="phone-btn">📞 0800 - Línea de ayuda</a>
-  </div>
-
-  <div id="lista-profes">
-    <div class="prof-card" onclick="contactarProf('Dra. Valentina Ríos')">
-      <div class="prof-avatar" style="background:#EFF6FF;">👩‍⚕️</div>
-      <div class="prof-info">
-        <h4>Dra. Valentina Ríos</h4>
-        <div class="especialidad">Psicóloga Infantojuvenil</div>
-        <div class="disponible">● Disponible ahora</div>
-      </div>
-      <button class="contact-btn">Contactar</button>
-    </div>
-    <div class="prof-card" onclick="contactarProf('Lic. Marcos Fernández')">
-      <div class="prof-avatar" style="background:#F5F3FF;">🧑‍⚕️</div>
-      <div class="prof-info">
-        <h4>Lic. Marcos Fernández</h4>
-        <div class="especialidad">Psicólogo - Violencia Escolar</div>
-        <div class="disponible">● Disponible ahora</div>
-      </div>
-      <button class="contact-btn">Contactar</button>
-    </div>
-    <div class="prof-card" onclick="contactarProf('Dra. Camila Torres')">
-      <div class="prof-avatar" style="background:#FDF2F8;">👩‍⚕️</div>
-      <div class="prof-info">
-        <h4>Dra. Camila Torres</h4>
-        <div class="especialidad">Psiquiatra Adolescentes</div>
-        <div class="no-disponible">● Disponible mañana</div>
-      </div>
-      <button class="contact-btn">Agendar</button>
-    </div>
-    <div class="prof-card" onclick="contactarProf('Lic. Roberto Sosa')">
-      <div class="prof-avatar" style="background:#F0FDF4;">🧑‍⚕️</div>
-      <div class="prof-info">
-        <h4>Lic. Roberto Sosa</h4>
-        <div class="especialidad">Psicólogo Educacional</div>
-        <div class="disponible">● Disponible ahora</div>
-      </div>
-      <button class="contact-btn">Contactar</button>
-    </div>
-  </div>
-
+  <div class="urgente-box"><h3>🆘 ¿Necesitás ayuda urgente?</h3><p>Si estás en peligro o en crisis, no dudes en llamar ahora mismo.</p><a href="tel:0800" class="phone-btn">📞 0800 - Línea de ayuda</a></div>
+  <div class="prof-card" onclick="contactarProf('Dra. Valentina Ríos')"><div class="prof-avatar" style="background:#EFF6FF;">👩‍⚕️</div><div class="prof-info"><h4>Dra. Valentina Ríos</h4><div class="especialidad">Psicóloga Infantojuvenil</div><div class="disponible">● Disponible ahora</div></div><button class="contact-btn">Contactar</button></div>
+  <div class="prof-card" onclick="contactarProf('Lic. Marcos Fernández')"><div class="prof-avatar" style="background:#F5F3FF;">🧑‍⚕️</div><div class="prof-info"><h4>Lic. Marcos Fernández</h4><div class="especialidad">Psicólogo - Violencia Escolar</div><div class="disponible">● Disponible ahora</div></div><button class="contact-btn">Contactar</button></div>
+  <div class="prof-card" onclick="contactarProf('Dra. Camila Torres')"><div class="prof-avatar" style="background:#FDF2F8;">👩‍⚕️</div><div class="prof-info"><h4>Dra. Camila Torres</h4><div class="especialidad">Psiquiatra Adolescentes</div><div class="no-disponible">● Disponible mañana</div></div><button class="contact-btn">Agendar</button></div>
+  <div class="prof-card" onclick="contactarProf('Lic. Roberto Sosa')"><div class="prof-avatar" style="background:#F0FDF4;">🧑‍⚕️</div><div class="prof-info"><h4>Lic. Roberto Sosa</h4><div class="especialidad">Psicólogo Educacional</div><div class="disponible">● Disponible ahora</div></div><button class="contact-btn">Contactar</button></div>
   <div style="margin-top:20px;">
     <div class="section-title">📞 Líneas de ayuda</div>
-    <div class="info-card">
-      <h4>🟢 Centro de Asistencia al Suicida</h4>
-      <p><strong>Teléfono: 135</strong> — Atención las 24hs, gratuito, confidencial.</p>
-    </div>
-    <div class="info-card">
-      <h4>🔵 Línea de atención a la niñez</h4>
-      <p><strong>Teléfono: 102</strong> — Atención gratuita para niños, niñas y adolescentes.</p>
-    </div>
+    <div class="info-card"><h4>🟢 Centro de Asistencia al Suicida</h4><p><strong>Teléfono: 135</strong> — Atención las 24hs, gratuito, confidencial.</p></div>
+    <div class="info-card"><h4>🔵 Línea de atención a la niñez</h4><p><strong>Teléfono: 102</strong> — Atención gratuita para niños, niñas y adolescentes.</p></div>
   </div>
 </div>
 
-<!-- ======== COMUNIDAD ======== -->
+<!-- COMUNIDAD -->
 <div class="page" id="comunidad">
   <div class="section-title">💬 Comunidad</div>
   <button class="btn btn-primary" style="margin-bottom:20px;" onclick="showModal('nuevo-grupo')">➕ Crear nuevo grupo</button>
-
-  <div id="grupos-list">
-    <div class="grupo-card" onclick="abrirGrupo('No estás solo/a')">
-      <div class="grupo-header">
-        <h4>💙 No estás solo/a</h4>
-        <span class="miembros">👥 128 miembros</span>
-      </div>
-      <p>Espacio de apoyo para quienes han vivido situaciones de acoso. Acá podés compartir tu historia y recibir acompañamiento.</p>
-      <div class="tags">
-        <span class="tag">Apoyo</span>
-        <span class="tag">Víctimas</span>
-        <span class="tag">Experiencias</span>
-      </div>
-    </div>
-    <div class="grupo-card" onclick="abrirGrupo('Agentes del Cambio')">
-      <div class="grupo-header">
-        <h4>🌟 Agentes del Cambio</h4>
-        <span class="miembros">👥 94 miembros</span>
-      </div>
-      <p>Para quienes quieren hacer algo al respecto. Compartimos ideas, organizamos actividades y ayudamos en nuestras comunidades.</p>
-      <div class="tags">
-        <span class="tag">Acción</span>
-        <span class="tag">Prevención</span>
-        <span class="tag">Ideas</span>
-      </div>
-    </div>
-    <div class="grupo-card" onclick="abrirGrupo('Familia y Docentes')">
-      <div class="grupo-header">
-        <h4>👨‍👩‍👧 Familia y Docentes</h4>
-        <span class="miembros">👥 67 miembros</span>
-      </div>
-      <p>Un espacio para adultos que quieren aprender a identificar y actuar ante el bullying que afecta a los chicos y chicas.</p>
-      <div class="tags">
-        <span class="tag">Adultos</span>
-        <span class="tag">Consejos</span>
-        <span class="tag">Recursos</span>
-      </div>
-    </div>
-  </div>
-
+  <div class="grupo-card" onclick="abrirGrupo('No estás solo/a')"><div class="grupo-header"><h4>💙 No estás solo/a</h4><span class="miembros">👥 128 miembros</span></div><p>Espacio de apoyo para quienes han vivido situaciones de acoso.</p><div class="tags"><span class="tag">Apoyo</span><span class="tag">Víctimas</span><span class="tag">Experiencias</span></div></div>
+  <div class="grupo-card" onclick="abrirGrupo('Agentes del Cambio')"><div class="grupo-header"><h4>🌟 Agentes del Cambio</h4><span class="miembros">👥 94 miembros</span></div><p>Para quienes quieren hacer algo al respecto. Compartimos ideas y ayudamos en nuestras comunidades.</p><div class="tags"><span class="tag">Acción</span><span class="tag">Prevención</span><span class="tag">Ideas</span></div></div>
+  <div class="grupo-card" onclick="abrirGrupo('Familia y Docentes')"><div class="grupo-header"><h4>👨‍👩‍👧 Familia y Docentes</h4><span class="miembros">👥 67 miembros</span></div><p>Un espacio para adultos que quieren aprender a identificar y actuar ante el bullying.</p><div class="tags"><span class="tag">Adultos</span><span class="tag">Consejos</span><span class="tag">Recursos</span></div></div>
   <div class="section-title" style="margin-top:24px;">📣 Historias recientes</div>
-  <div class="mensaje-card">
-    <div class="mensaje-header">
-      <div class="mensaje-avatar" style="background:#EFF6FF;">😊</div>
-      <div>
-        <div class="mensaje-autor">Anónimo</div>
-        <div class="mensaje-fecha">Hace 2 horas</div>
-      </div>
-    </div>
-    <div class="mensaje-texto">Durante años sufrí bullying por ser diferente. Lo que más me ayudó fue encontrar personas que me escucharon sin juzgarme. Hoy estoy mejor y quiero que sepan que sí se puede salir adelante. 💪</div>
-    <div class="reacciones">
-      <button class="react-btn" onclick="reaccionar(this, '❤️')">❤️ 24</button>
-      <button class="react-btn" onclick="reaccionar(this, '💪')">💪 18</button>
-      <button class="react-btn" onclick="reaccionar(this, '🌟')">🌟 12</button>
-    </div>
-  </div>
-  <div class="mensaje-card">
-    <div class="mensaje-header">
-      <div class="mensaje-avatar" style="background:#F0FDF4;">🌱</div>
-      <div>
-        <div class="mensaje-autor">Lucía M.</div>
-        <div class="mensaje-fecha">Hace 1 día</div>
-      </div>
-    </div>
-    <div class="mensaje-texto">Soy docente y esta app me ayudó muchísimo a identificar señales en mis alumnos. Gracias por crear este espacio tan necesario. Todos deberíamos hablar más de esto. 🙏</div>
-    <div class="reacciones">
-      <button class="react-btn" onclick="reaccionar(this, '❤️')">❤️ 41</button>
-      <button class="react-btn" onclick="reaccionar(this, '👏')">👏 33</button>
-    </div>
-  </div>
+  <div class="mensaje-card"><div class="mensaje-header"><div class="mensaje-avatar" style="background:#EFF6FF;">😊</div><div><div class="mensaje-autor">Anónimo</div><div class="mensaje-fecha">Hace 2 horas</div></div></div><div class="mensaje-texto">Durante años sufrí bullying por ser diferente. Lo que más me ayudó fue encontrar personas que me escucharon sin juzgarme. Hoy estoy mejor y sí se puede salir adelante. 💪</div><div class="reacciones"><button class="react-btn" onclick="reaccionar(this,'❤️')">❤️ 24</button><button class="react-btn" onclick="reaccionar(this,'💪')">💪 18</button><button class="react-btn" onclick="reaccionar(this,'🌟')">🌟 12</button></div></div>
+  <div class="mensaje-card"><div class="mensaje-header"><div class="mensaje-avatar" style="background:#F0FDF4;">🌱</div><div><div class="mensaje-autor">Lucía M.</div><div class="mensaje-fecha">Hace 1 día</div></div></div><div class="mensaje-texto">Soy docente y esta app me ayudó muchísimo a identificar señales en mis alumnos. Gracias por crear este espacio tan necesario. 🙏</div><div class="reacciones"><button class="react-btn" onclick="reaccionar(this,'❤️')">❤️ 41</button><button class="react-btn" onclick="reaccionar(this,'👏')">👏 33</button></div></div>
   <button class="btn btn-lila" style="margin-top:8px;" onclick="showModal('nueva-historia')">✍️ Compartir mi historia</button>
-</div>
-
-<!-- ======== JUEGOS ======== -->
+  </div>
+  <!-- JUEGOS -->
 <div class="page" id="juegos">
   <div class="section-title">🎮 Juegos de Empatía</div>
-  !-- JUEGO ACTIVO -->
-  <div class="game-container" id="juego-empatia">
+  <div class="game-container">
     <div style="font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:800;margin-bottom:6px;">🧠 ¿Qué harías tú?</div>
     <p style="font-size:0.85rem;color:#666;margin-bottom:16px;">Situaciones reales. ¡Poné a prueba tu empatía!</p>
     <div class="game-progress" id="gameProgress"></div>
@@ -954,45 +334,15 @@
       <button class="btn btn-success" onclick="reiniciarJuego()">🔄 Jugar de nuevo</button>
     </div>
   </div>
-
   <div class="section-title">🎯 Más actividades</div>
-  <div class="juego-card" onclick="showToast('¡Actividad próximamente disponible! 🚀')">
-    <div class="juego-header" style="background:linear-gradient(135deg,#7C3AED,#A78BFA);">
-      <div class="juego-emoji">🤲</div>
-      <h3>El Mural de la Bondad</h3>
-      <p>Deja un mensaje positivo para alguien que lo necesite</p>
-    </div>
-    <div class="juego-body">
-      <div class="juego-info">
-        <span class="juego-stat">⭐ Fomenta: Amabilidad</span>
-        <span class="juego-stat">⏱️ 5 min</span>
-      </div>
-      <button class="btn btn-lila" style="margin-top:0;">Jugar</button>
-    </div>
-  </div>
-  <div class="juego-card" onclick="showToast('¡Actividad próximamente disponible! 🚀')">
-    <div class="juego-header" style="background:linear-gradient(135deg,#059669,#34D399);">
-      <div class="juego-emoji">🕵️</div>
-      <h3>Detective de Emociones</h3>
-      <p>Identificá las emociones en diferentes situaciones escolares</p>
-    </div>
-    <div class="juego-body">
-      <div class="juego-info">
-        <span class="juego-stat">⭐ Fomenta: Empatía</span>
-        <span class="juego-stat">⏱️ 10 min</span>
-      </div>
-      <button class="btn btn-success" style="margin-top:0;">Jugar</button>
-    </div>
-  </div>
+  <div class="juego-card" onclick="showToast('¡Actividad próximamente disponible! 🚀')"><div class="juego-header" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)"><div class="juego-emoji">🤲</div><h3>El Mural de la Bondad</h3><p>Deja un mensaje positivo para alguien que lo necesite</p></div><div class="juego-body"><div class="juego-info"><span class="juego-stat">⭐ Fomenta: Amabilidad</span><span class="juego-stat">⏱️ 5 min</span></div><button class="btn btn-lila" style="margin-top:0;">Jugar</button></div></div>
+  <div class="juego-card" onclick="showToast('¡Actividad próximamente disponible! 🚀')"><div class="juego-header" style="background:linear-gradient(135deg,#059669,#34D399)"><div class="juego-emoji">🕵️</div><h3>Detective de Emociones</h3><p>Identificá las emociones en diferentes situaciones escolares</p></div><div class="juego-body"><div class="juego-info"><span class="juego-stat">⭐ Fomenta: Empatía</span><span class="juego-stat">⏱️ 10 min</span></div><button class="btn btn-success" style="margin-top:0;">Jugar</button></div></div>
 </div>
 
-<!-- ======== MODAL ======== -->
+<!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModalOverlay(event)">
   <div class="modal">
-    <div class="modal-header">
-      <div class="modal-title" id="modalTitle">Modal</div>
-      <button class="modal-close" onclick="closeModal()">✕</button>
-    </div>
+    <div class="modal-header"><div class="modal-title" id="modalTitle"></div><button class="modal-close" onclick="closeModal()">✕</button></div>
     <div id="modalBody"></div>
   </div>
 </div>
@@ -1000,292 +350,160 @@
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
+<!-- BANNER PWA -->
+<div id="installBanner">
+  <div class="install-icon">📲</div>
+  <div class="install-text"><strong>Instalar Unidos Sin Acoso</strong><span>Agregá la app a tu pantalla de inicio</span></div>
+  <div style="display:flex;gap:8px;flex-shrink:0;">
+    <button class="install-btn" id="installBtn">Instalar</button>
+    <button class="dismiss-btn" onclick="document.getElementById('installBanner').classList.remove('show')">✕</button>
+  </div>
+</div>
+
 <script>
-// ====== NAVEGACIÓN ======
-function showPage(pageId, btn) {
+// NAVEGACIÓN
+function showPage(id, btn) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById(pageId).classList.add('active');
+  document.getElementById(id).classList.add('active');
   if (btn) btn.classList.add('active');
 }
-
-function toggleMenu() {
-  const nav = document.getElementById('mainNav');
-  nav.style.display = nav.style.display === 'none' ? 'flex' : 'flex';
-}
-
-// ====== TABS INFO ======
-function switchTab(tabId, btn) {
+function switchTab(id, btn) {
   document.querySelectorAll('.info-content').forEach(c => c.classList.remove('active'));
   document.querySelectorAll('.info-tab').forEach(b => b.classList.remove('active'));
-  document.getElementById(tabId).classList.add('active');
+  document.getElementById(id).classList.add('active');
   btn.classList.add('active');
 }
 
-// ====== TOGGLE ANÓNIMO ======
-function toggleAnonimo() {
-  const toggle = document.getElementById('anonToggle');
-  const label = document.getElementById('anonLabel');
-  const datos = document.getElementById('datos-personales');
-  toggle.classList.toggle('on');
-  const esAnonimo = toggle.classList.contains('on');
-  label.innerHTML = `Denuncia anónima: <strong>${esAnonimo ? 'SÍ' : 'NO'}</strong>`;
-  datos.style.display = esAnonimo ? 'none' : 'block';
-}
-
-// ====== DENUNCIA ======
-function enviarDenuncia() {
-  const tipo = document.getElementById('tipo-acoso').value;
-  const desc = document.getElementById('descripcion').value;
-  if (!tipo || !desc.trim()) {
-    showToast('⚠️ Completá al menos el tipo de acoso y la descripción');
-    return;
-  }
-  showToast('✅ Denuncia enviada. ¡Gracias por tu valentía!');
-  document.getElementById('tipo-acoso').value = '';
-  document.getElementById('descripcion').value = '';
-  document.getElementById('institucion').value = '';
-  document.getElementById('lugar').value = '';
-  document.getElementById('duracion').value = '';
-}
-
-// ====== PROFESIONALES ======
-function contactarProf(nombre) {
-  showModal('contacto');
-  document.getElementById('modalTitle').textContent = `Contactar a ${nombre}`;
-  document.getElementById('modalBody').innerHTML = `
-    <p style="font-size:0.9rem;color:#555;margin-bottom:16px;">Enviá un mensaje a <strong>${nombre}</strong> para coordinar una consulta:</p>
-    <div class="form-group"><label>Tu nombre</label><input type="text" placeholder="Tu nombre completo"></div>
-    <div class="form-group"><label>Tu email o teléfono</label><input type="text" placeholder="Para que pueda contactarte"></div>
-    <div class="form-group"><label>Mensaje</label><textarea placeholder="Contanos brevemente por qué querés consultarle..." style="min-height:90px;"></textarea></div>
-    <button class="btn btn-primary" onclick="showToast('✅ Mensaje enviado al profesional');closeModal()">Enviar mensaje</button>
-  `;
-}
-
-// ====== COMUNIDAD ======
-function abrirGrupo(nombre) {
-  showModal('grupo');
-  document.getElementById('modalTitle').textContent = `💬 ${nombre}`;
-  document.getElementById('modalBody').innerHTML = `
-    <p style="font-size:0.88rem;color:#666;margin-bottom:16px;">Sos parte de este grupo. Compartí lo que quieras de forma respetuosa.</p>
-    <div class="form-group"><label>✍️ Escribí algo...</label>
-    <textarea id="nuevoMsg" placeholder="Compartí tu historia, consejo o palabras de apoyo..." style="min-height:100px;"></textarea></div>
-    <button class="btn btn-primary" onclick="publicarMensaje()">Publicar en el grupo</button>
-  `;
-}
-
-function publicarMensaje() {
-  const msg = document.getElementById('nuevoMsg').value;
-  if (!msg.trim()) { showToast('✍️ Escribí algo antes de publicar'); return; }
-  showToast('✅ ¡Tu mensaje fue publicado!');
-  closeModal();
-}
-
-function reaccionar(btn, emoji) {
-  const parts = btn.textContent.split(' ');
-  const count = parseInt(parts[1]) + 1;
-  btn.textContent = `${emoji} ${count}`;
-  btn.style.background = '#DBEAFE';
-  btn.style.color = 'var(--celeste)';
-}
-
-// ====== MODAL ======
+// MODAL
 function showModal(tipo) {
   document.getElementById('modalOverlay').classList.add('open');
   if (tipo === 'nuevo-grupo') {
     document.getElementById('modalTitle').textContent = '➕ Crear Grupo';
-    document.getElementById('modalBody').innerHTML = `
-      <div class="form-group"><label>Nombre del grupo</label><input type="text" placeholder="Ej: Apoyo entre pares"></div>
-      <div class="form-group"><label>Descripción</label><textarea placeholder="¿De qué trata este grupo?" style="min-height:80px;"></textarea></div>
-      <div class="form-group"><label>Temática principal</label>
-      <select><option>Apoyo emocional</option><option>Prevención</option><option>Concientización</option><option>Recursos</option></select></div>
-      <button class="btn btn-primary" onclick="showToast('✅ ¡Grupo creado!');closeModal()">Crear grupo</button>
-    `;
+    document.getElementById('modalBody').innerHTML = `<div class="form-group"><label>Nombre del grupo</label><input type="text" placeholder="Ej: Apoyo entre pares"></div><div class="form-group"><label>Descripción</label><textarea placeholder="¿De qué trata este grupo?" style="min-height:80px;"></textarea></div><button class="btn btn-primary" onclick="showToast('✅ ¡Grupo creado!');closeModal()">Crear grupo</button>`;
   } else if (tipo === 'nueva-historia') {
     document.getElementById('modalTitle').textContent = '✍️ Compartir historia';
-    document.getElementById('modalBody').innerHTML = `
-      <p style="font-size:0.88rem;color:#666;margin-bottom:14px;">Tu historia puede ayudar a otros. Podés elegir ser anónimo/a.</p>
-      <div class="form-group"><label>Tu nombre (o "Anónimo")</label><input type="text" placeholder="Ej: Lucía o Anónimo"></div>
-      <div class="form-group"><label>Tu historia</label><textarea placeholder="Contanos tu experiencia..." style="min-height:120px;"></textarea></div>
-      <button class="btn btn-primary" onclick="showToast('✅ Historia publicada. ¡Gracias!');closeModal()">Publicar historia</button>
-    `;
+    document.getElementById('modalBody').innerHTML = `<div class="form-group"><label>Tu nombre (o "Anónimo")</label><input type="text" placeholder="Ej: Lucía o Anónimo"></div><div class="form-group"><label>Tu historia</label><textarea placeholder="Contanos tu experiencia..." style="min-height:120px;"></textarea></div><button class="btn btn-primary" onclick="showToast('✅ Historia publicada. ¡Gracias!');closeModal()">Publicar historia</button>`;
   }
 }
-
-function showSOS() {
-  showPage('profesionales', document.querySelectorAll('nav button')[3]);
+function contactarProf(nombre) {
+  document.getElementById('modalTitle').textContent = `Contactar a ${nombre}`;
+  document.getElementById('modalBody').innerHTML = `<div class="form-group"><label>Tu nombre</label><input type="text" placeholder="Tu nombre completo"></div><div class="form-group"><label>Tu email o teléfono</label><input type="text" placeholder="Para que pueda contactarte"></div><div class="form-group"><label>Mensaje</label><textarea style="min-height:90px;" placeholder="Contanos brevemente..."></textarea></div><button class="btn btn-primary" onclick="showToast('✅ Mensaje enviado');closeModal()">Enviar mensaje</button>`;
+  document.getElementById('modalOverlay').classList.add('open');
 }
-
-function closeModal() {
-  document.getElementById('modalOverlay').classList.remove('open');
+function abrirGrupo(nombre) {
+  document.getElementById('modalTitle').textContent = `💬 ${nombre}`;
+  document.getElementById('modalBody').innerHTML = `<div class="form-group"><label>✍️ Escribí algo...</label><textarea id="nuevoMsg" style="min-height:100px;" placeholder="Compartí tu historia o palabras de apoyo..."></textarea></div><button class="btn btn-primary" onclick="if(document.getElementById('nuevoMsg').value.trim()){showToast('✅ ¡Publicado!');closeModal();}else{showToast('✍️ Escribí algo primero');}">Publicar</button>`;
+  document.getElementById('modalOverlay').classList.add('open');
 }
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+function closeModalOverlay(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); }
 
-function closeModalOverlay(e) {
-  if (e.target === document.getElementById('modalOverlay')) closeModal();
-}
-
-// ====== TOAST ======
+// REACCIONES
+function reaccionar(btn, emoji) {
+  const n = parseInt(btn.textContent.split(' ')[1]) + 1;
+  btn.textContent = `${emoji} ${n}`;
+  btn.style.background = '#DBEAFE'; btn.style.color = 'var(--celeste)';
+  }
+// TOAST
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
+  t.textContent = msg; t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 3000);
 }
 
-// ====== VIDEO ======
-function openVideo(url) {
-  window.open(url, '_blank');
-}
-  // ====== JUEGO DE EMPATÍA ======
+// JUEGO
 const preguntas = [
-  {
-    scenario: "Ves que en el recreo un compañero siempre come solo porque los demás lo ignoran y se burlan de él. ¿Qué hacés?",
-    opciones: [
-      { texto: "Me siento a comer con él y lo incluyo en la charla", correcto: true },
-      { texto: "No me meto, total no es mi problema", correcto: false },
-      { texto: "Me río con los que se burlan para no quedar mal yo", correcto: false },
-      { texto: "Lo observo pero no hago nada por miedo", correcto: false }
-    ],
-    feedback: { bien: "¡Excelente! Incluir a quien está solo es un acto de empatía enorme. Seguramente hiciste su día mucho mejor. 💙", mal: "Ignorar o participar del acoso forma parte del problema. Todos podemos hacer algo pequeño que marque una gran diferencia." }
-  },
-  {
-    scenario: "Un compañero empieza a escribir comentarios hirientes en las fotos de Instagram de una chica del curso. Muchos lo siguen y se ríen.",
-    opciones: [
-      { texto: "Reporto los comentarios y aviso a un adulto de confianza", correcto: true },
-      { texto: "Le doy like a los comentarios para no quedar afuera", correcto: false },
-      { texto: "Le mando un mensaje privado a la chica para apoyarla", correcto: true },
-      { texto: "No hago nada, es cosa de redes sociales", correcto: false }
-    ],
-    feedback: { bien: "¡Muy bien! Reportar y apoyar a la víctima son dos de las mejores cosas que podés hacer ante el ciberbullying. 🌟", mal: "El ciberbullying también es bullying. Ignorarlo o participar lo hace crecer. Siempre podemos elegir ser parte de la solución." }
-  },
-  {
-    scenario: "Tu amigo te cuenta que un chico más grande lo amenaza todos los días en la entrada de la escuela y le saca dinero. Está muy asustado.",
-    opciones: [
-      { texto: "Lo animo a contarle a sus padres o a un docente de confianza", correcto: true },
-      { texto: "Le digo que no es para tanto y que se defienda solo", correcto: false },
-      { texto: "Voy con él a hablar con el preceptor o director", correcto: true },
-      { texto: "Le digo que si habla las cosas van a ponerse peor", correcto: false }
-    ],
-    feedback: { bien: "¡Genial! Acompañar a alguien que sufre acoso y animarlo a buscar ayuda adulta es fundamental. ¡Sos un gran apoyo! 💪", mal: "Minimizar o desalentar a quien pide ayuda puede hacer que la situación empeore. Buscar ayuda de adultos de confianza siempre es lo mejor." }
-  },
-  {
-    scenario: "En clase, cada vez que un compañero habla, otro grupo lo interrumpe, se ríe y hace que los demás también se burlen. El docente no lo nota.",
-    opciones: [
-      { texto: "Me río también para no ser el próximo en ser acosado", correcto: false },
-      { texto: "Después de clase le aviso al docente lo que está pasando", correcto: true },
-      { texto: "Defiendo al compañero diciéndoles que paren", correcto: true },
-      { texto: "Finjo no ver nada para no tener problemas", correcto: false }
-    ],
-    feedback: { bien: "¡Muy bien! Avisar a un adulto o defender directamente son dos formas valientes de actuar. Los espectadores tienen un poder enorme. 🦸", mal: "Cuando nadie hace nada, el acosador siente que tiene el permiso de todos. Un pequeño gesto de apoyo puede cambiar todo." }
-  },
-  {
-    scenario: "Una chica nueva en el colegio está siendo rechazada porque habla diferente. Los demás la imitan en forma burlona.",
-    opciones: [
-      { texto: "La invito a sentarse con nosotros durante el recreo", correcto: true },
-      { texto: "Me parece gracioso y también imito su forma de hablar", correcto: false },
-      { texto: "Le cuento a la preceptora lo que está pasando", correcto: true },
-      { texto: "No me meto porque sé que si la defiendo me van a atacar a mí", correcto: false }
-    ],
-    feedback: { bien: "¡Excelente empatía! Incluir a alguien que es excluida y avisar a adultos son acciones muy valiosas. La diversidad nos enriquece. 🌍", mal: "Burlarse de diferencias o mirar para otro lado alimenta el rechazo. Imaginate cómo se sentiría ella en tu lugar. La empatía empieza por ponerse en los zapatos del otro." }
-  }
+  { scenario: "Ves que en el recreo un compañero siempre come solo porque los demás lo ignoran y se burlan de él. ¿Qué hacés?", opciones: [{texto:"Me siento a comer con él y lo incluyo en la charla",correcto:true},{texto:"No me meto, total no es mi problema",correcto:false},{texto:"Me río con los que se burlan para no quedar mal yo",correcto:false},{texto:"Lo observo pero no hago nada por miedo",correcto:false}], feedback:{bien:"¡Excelente! Incluir a quien está solo es un acto de empatía enorme. 💙",mal:"Ignorar o participar del acoso forma parte del problema. Todos podemos hacer algo pequeño."} },
+  { scenario: "Un compañero empieza a escribir comentarios hirientes en las fotos de Instagram de una chica del curso. Muchos lo siguen y se ríen.", opciones: [{texto:"Reporto los comentarios y aviso a un adulto de confianza",correcto:true},{texto:"Le doy like a los comentarios para no quedar afuera",correcto:false},{texto:"Le mando un mensaje privado a la chica para apoyarla",correcto:true},{texto:"No hago nada, es cosa de redes sociales",correcto:false}], feedback:{bien:"¡Muy bien! Reportar y apoyar a la víctima son dos de las mejores acciones. 🌟",mal:"El ciberbullying también es bullying. Siempre podemos elegir ser parte de la solución."} },
+  { scenario: "Tu amigo te cuenta que un chico más grande lo amenaza todos los días en la entrada de la escuela y le saca dinero.", opciones: [{texto:"Lo animo a contarle a sus padres o a un docente de confianza",correcto:true},{texto:"Le digo que no es para tanto y que se defienda solo",correcto:false},{texto:"Voy con él a hablar con el preceptor o director",correcto:true},{texto:"Le digo que si habla las cosas van a ponerse peor",correcto:false}], feedback:{bien:"¡Genial! Acompañar y animar a buscar ayuda adulta es fundamental. 💪",mal:"Minimizar o desalentar puede empeorar la situación. Buscar adultos de confianza es lo mejor."} },
+  { scenario: "En clase, cada vez que un compañero habla, otro grupo lo interrumpe y se ríe. El docente no lo nota.", opciones: [{texto:"Me río también para no ser el próximo en ser acosado",correcto:false},{texto:"Después de clase le aviso al docente lo que está pasando",correcto:true},{texto:"Defiendo al compañero diciéndoles que paren",correcto:true},{texto:"Finjo no ver nada para no tener problemas",correcto:false}], feedback:{bien:"¡Muy bien! Avisar a un adulto o defender directamente son acciones valientes. 🦸",mal:"Cuando nadie hace nada, el acosador siente que tiene permiso. Un gesto puede cambiar todo."} },
+  { scenario: "Una chica nueva en el colegio está siendo rechazada porque habla diferente. Los demás la imitan en forma burlona.", opciones: [{texto:"La invito a sentarse con nosotros durante el recreo",correcto:true},{texto:"Me parece gracioso y también imito su forma de hablar",correcto:false},{texto:"Le cuento a la preceptora lo que está pasando",correcto:true},{texto:"No me meto porque sé que si la defiendo me van a atacar a mí",correcto:false}], feedback:{bien:"¡Excelente empatía! Incluir a alguien excluida y avisar a adultos son acciones valiosas. 🌍",mal:"Burlarse de diferencias o mirar para otro lado alimenta el rechazo. La empatía empieza por ponerse en el lugar del otro."} }
 ];
-
-let preguntaActual = 0;
-let puntaje = 0;
-let respondido = false;
-
-function initJuego() {
-  preguntaActual = 0; puntaje = 0; respondido = false;
-  renderPregunta();
+let pActual=0, puntaje=0, respondido=false;
+function initJuego(){ pActual=0; puntaje=0; respondido=false; renderPregunta(); }
+function renderPregunta(){
+  const p=preguntas[pActual];
+  document.getElementById('scoreDisplay').textContent=`Puntuación: ${puntaje} ✨`;
+  document.getElementById('gameScenario').textContent=p.scenario;
+  document.getElementById('gameFeedback').className='game-feedback';
+  document.getElementById('nextBtn').style.display='none';
+  document.getElementById('gameEnd').style.display='none';
+  document.getElementById('gameScenario').style.display='block';
+  document.getElementById('gameOptions').style.display='grid';
+  document.getElementById('gameProgress').innerHTML=preguntas.map((_,i)=>`<div class="progress-dot ${i<pActual?'done':i===pActual?'current':''}"></div>`).join('');
+  document.getElementById('gameOptions').innerHTML=p.opciones.map((op,i)=>`<button class="game-opt" onclick="responder(${i})">${op.texto}</button>`).join('');
+  respondido=false;
 }
-
-function renderPregunta() {
-  const p = preguntas[preguntaActual];
-  document.getElementById('scoreDisplay').textContent = `Puntuación: ${puntaje} ✨`;
-  document.getElementById('gameScenario').textContent = p.scenario;
-  document.getElementById('gameFeedback').className = 'game-feedback';
-  document.getElementById('gameFeedback').textContent = '';
-  document.getElementById('nextBtn').style.display = 'none';
-  document.getElementById('gameEnd').style.display = 'none';
-  document.getElementById('gameScenario').style.display = 'block';
-  document.getElementById('gameOptions').style.display = 'grid';
-
-  // Progress dots
-  const prog = document.getElementById('gameProgress');
-  prog.innerHTML = preguntas.map((_, i) =>
-    `<div class="progress-dot ${i < preguntaActual ? 'done' : i === preguntaActual ? 'current' : ''}"></div>`
-  ).join('');
-
-  // Opciones
-  const opts = document.getElementById('gameOptions');
-  opts.innerHTML = p.opciones.map((op, i) =>
-    `<button class="game-opt" onclick="responder(${i})">${op.texto}</button>`
-  ).join('');
-
-  respondido = false;
+function responder(idx){
+  if(respondido) return; respondido=true;
+  const p=preguntas[pActual];
+  const opts=document.querySelectorAll('.game-opt');
+  const fb=document.getElementById('gameFeedback');
+  p.opciones.forEach((op,i)=>{ if(op.correcto) opts[i].classList.add('correct'); else if(i===idx&&!op.correcto) opts[i].classList.add('wrong'); });
+  if(p.opciones[idx].correcto){ puntaje+=20; fb.textContent='✅ '+p.feedback.bien; fb.className='game-feedback show good'; }
+  else { fb.textContent='💡 '+p.feedback.mal; fb.className='game-feedback show bad'; }
+  document.getElementById('scoreDisplay').textContent=`Puntuación: ${puntaje} ✨`;
+  document.getElementById('nextBtn').style.display='flex';
 }
-
-function responder(idx) {
-  if (respondido) return;
-  respondido = true;
-  const p = preguntas[preguntaActual];
-  const opts = document.querySelectorAll('.game-opt');
-  const feedback = document.getElementById('gameFeedback');
-
-  let alguienCorrecto = p.opciones[idx].correcto;
-
-  // Mostrar todas las correctas e incorrectas
-  p.opciones.forEach((op, i) => {
-    if (op.correcto) opts[i].classList.add('correct');
-    else if (i === idx && !op.correcto) opts[i].classList.add('wrong');
-  });
-
-  if (alguienCorrecto) {
-    puntaje += 20;
-    feedback.textContent = '✅ ' + p.feedback.bien;
-    feedback.className = 'game-feedback show good';
-  } else {
-    feedback.textContent = '💡 ' + p.feedback.mal;
-    feedback.className = 'game-feedback show bad';
-  }
-  document.getElementById('scoreDisplay').textContent = `Puntuación: ${puntaje} ✨`;
-  document.getElementById('nextBtn').style.display = 'flex';
+function nextQuestion(){ pActual++; if(pActual>=preguntas.length) finJuego(); else renderPregunta(); }
+function finJuego(){
+  document.getElementById('gameScenario').style.display='none';
+  document.getElementById('gameOptions').style.display='none';
+  document.getElementById('gameFeedback').className='game-feedback';
+  document.getElementById('nextBtn').style.display='none';
+  document.getElementById('gameEnd').style.display='block';
+  document.getElementById('finalScore').textContent=`¡Terminaste con ${puntaje} / 100 puntos!`;
+  document.getElementById('finalMsg').textContent=puntaje>=80?'¡Sos un campeón/a de la empatía! 🌟':puntaje>=60?'¡Muy bien! Seguí practicando.':puntaje>=40?'Vas por buen camino. 💪':'Es un buen momento para reflexionar y aprender más.';
+  document.getElementById('gameProgress').innerHTML=preguntas.map(()=>`<div class="progress-dot done"></div>`).join('');
 }
-
-function nextQuestion() {
-  preguntaActual++;
-  if (preguntaActual >= preguntas.length) {
-    finJuego();
-  } else {
-    renderPregunta();
-  }
-}
-
-function finJuego() {
-  document.getElementById('gameScenario').style.display = 'none';
-  document.getElementById('gameOptions').style.display = 'none';
-  document.getElementById('gameFeedback').className = 'game-feedback';
-  document.getElementById('nextBtn').style.display = 'none';
-  document.getElementById('gameEnd').style.display = 'block';
-  document.getElementById('finalScore').textContent = `¡Terminaste con ${puntaje} / 100 puntos!`;
-
-  let msg = '';
-  if (puntaje >= 80) msg = '¡Sos un campeón/a de la empatía! El mundo necesita más personas como vos. 🌟';
-  else if (puntaje >= 60) msg = '¡Muy bien! Tenés una gran capacidad de empatía. Seguí practicando y aprendiendo.';
-  else if (puntaje >= 40) msg = 'Vas por buen camino. Con más información y práctica vas a mejorar tu empatía. 💪';
-  else msg = 'Es un buen momento para reflexionar y aprender más sobre el bullying. ¡No te rindas!';
-
-  document.getElementById('finalMsg').textContent = msg;
-
-  // Actualizar dots al final
-  const prog = document.getElementById('gameProgress');
-  prog.innerHTML = preguntas.map(() => `<div class="progress-dot done"></div>`).join('');
-}
-
-function reiniciarJuego() { initJuego(); }
-
-// Inicializar juego al cargar
+function reiniciarJuego(){ initJuego(); }
 initJuego();
+
+// SERVICE WORKER INLINE (via Blob)
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'unidos-sin-acoso-v1';
+    const ASSETS = ['/'];
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+    });
+    self.addEventListener('activate', e => {
+      e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+    });
+    self.addEventListener('fetch', e => {
+      e.respondWith(fetch(e.request).then(res => {
+        const clone = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, clone));
+        return res;
+      }).catch(() => caches.match(e.request)));
+    });
+  `;
+  const swBlob = new Blob([swCode], { type: 'application/javascript' });
+  const swURL = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swURL).catch(() => {});
+}
+
+// BANNER INSTALACIÓN
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('installBanner').classList.add('show');
+});
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBanner').classList.remove('show');
+  if (outcome === 'accepted') showToast('✅ ¡App instalada con éxito!');
+});
+window.addEventListener('appinstalled', () => {
+  showToast('✅ ¡App instalada correctamente!');
+  document.getElementById('installBanner').classList.remove('show');
+});
 </script>
 </body>
 </html>
+  
+  
